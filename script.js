@@ -30,6 +30,50 @@ function intToIp(n) {
   return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
 }
 
+function prefixToMask(prefix) {
+  if (prefix === 0) return 0;
+  return (0xFFFFFFFF << (32 - prefix)) >>> 0;
+}
+
+function calculateSubnet(ipNumber, prefix) {
+  const mask = prefixToMask(prefix);
+  const wildcard = (~mask) >>> 0;
+  const network = (ipNumber & mask) >>> 0;
+  const broadcast = (network | wildcard) >>> 0;
+
+  let firstHost = network + 1;
+  let lastHost = broadcast - 1;
+  let hosts = Math.pow(2, 32 - prefix) - 2;
+
+  if (prefix === 32) {
+    firstHost = network;
+    lastHost = network;
+    hosts = 1;
+  } else if (prefix === 31) {
+    firstHost = network;
+    lastHost = broadcast;
+    hosts = 2;
+  }
+
+  return { mask, network, broadcast, firstHost, lastHost, hosts };
+}
+
+function showResults(result) {
+  const rows = [
+    ["Subnet mask", intToIp(result.mask)],
+    ["Network address", intToIp(result.network)],
+    ["Broadcast address", intToIp(result.broadcast)],
+    ["First usable host", intToIp(result.firstHost)],
+    ["Last usable host", intToIp(result.lastHost)],
+    ["Usable hosts", result.hosts.toLocaleString()]
+  ];
+  document.getElementById("results").innerHTML = rows
+    .map(function (row) {
+      return "<tr><th>" + row[0] + "</th><td>" + row[1] + "</td></tr>";
+    })
+    .join("");
+}
+
 form.addEventListener("submit", function (event) {
   event.preventDefault();
   errorEl.textContent = "";
@@ -47,5 +91,6 @@ form.addEventListener("submit", function (event) {
   }
 
    const ipNumber = ipToInt(octets);
-  console.log(ipNumber, intToIp(ipNumber));
+  const result = calculateSubnet(ipNumber, parsePrefix(prefixInput.value));
+  showResults(result);
 });
