@@ -22,6 +22,13 @@ function parsePrefix(text) {
   if (n > 32) return null;
   return n;
 }
+function ipToInt(octets) {
+  return ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0;
+}
+
+function intToIp(n) {
+  return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
+}
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -39,5 +46,6 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
-  console.log(octets, prefix);
+   const ipNumber = ipToInt(octets);
+  console.log(ipNumber, intToIp(ipNumber));
 });
