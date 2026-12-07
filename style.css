@@ -1,11 +1,12 @@
 :root {
-  --bg: #f3f5f8;
+  --bg: #e6e8e8;
   --card: #ffffff;
   --ink: #1b2430;
-  --muted: #5c6b7a;
-  --accent: #1f6feb;
-  --accent-dark: #1858bd;
-  --line: #d9e0e8;
+  --muted: #5f6566;
+  --accent: #003087;
+  --accent-dark: #00205b;
+  --gray: #898d8d;
+  --line: #c9cccc;
   --error: #b42318;
 }
 
@@ -27,14 +28,20 @@ main {
   margin: 0 auto;
   padding: 32px;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 3px solid var(--accent);
   border-radius: 12px;
-  box-shadow: 0 6px 24px rgba(27, 36, 48, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 h1 {
   margin: 0 0 24px;
-  font-size: 1.6rem;
+  padding-bottom: 12px;
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  font-weight: normal;
+  letter-spacing: 1px;
+  border-bottom: 3px solid var(--gray);
 }
 
 form {
@@ -98,7 +105,7 @@ button:hover {
 
 #results th {
   width: 50%;
-  color: var(--muted);
+  color: var(--accent);
   font-weight: 600;
 }
 
